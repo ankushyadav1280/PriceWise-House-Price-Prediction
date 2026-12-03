@@ -1,0 +1,6 @@
+Test Case,Predicted Price ($),Status
+Normal House,275678.08,PASS
+Low Income Area,52698.43,PASS
+High Income Area,480596.99,PASS
+Extreme Low Income,232783.24,PASS
+Extreme High Income,400844.73,PASS
