@@ -1,147 +1,141 @@
 
-# PriceWise - House Price Prediction App
+# 🏠 PriceWise - House Price Prediction
 
 ## Project Overview
-A machine learning project developed during the
-SkillMe Machine Learning Internship to predict
-California housing values.
 
-## Dataset
-- California Housing Dataset
-- Total records: 20640
-- Training records: 16512
-- Testing records: 4128
-- Train-test split: 80:20
+PriceWise is an interactive machine learning application
+that predicts California housing values using a trained
+Random Forest Regression model.
+
+Developed as part of the SkillMe Machine Learning Internship.
+
+## Features
+
+- Real-time house price prediction
+- Eight interactive housing input sliders
+- Input validation and error handling
+- House price distribution visualization
+- Interactive What-If Analysis
+- 2,000 housing locations on an interactive map
+- Random Forest feature importance visualization
+- Model interpretation and insights
+- Professional Streamlit dashboard
 
 ## Technologies Used
+
 - Python
 - Pandas
 - NumPy
-- Matplotlib
 - Scikit-learn
+- Matplotlib
+- Streamlit
 - Joblib
 - Google Colab
+- VS Code
 
-## Week 1: Exploratory Data Analysis
-- Dataset exploration and visualization
-- Average-price baseline
-- Linear Regression model
-- Actual vs predicted price analysis
+## Dataset
 
-## Week 2: Better Models and Avoiding Overfitting
-- Decision Tree Regression
-- Random Forest Regression
-- Five-fold cross-validation
-- Feature engineering
-- Feature importance analysis
-- Model serialization and verification
+California Housing Dataset
 
-## Cross-Validation Results
+- Total records: 20,640
+- Input features: 8
+- Source: 1990 California Census
+- Target: Median House Value
 
-| Model             |   CV MAE |   Standard Deviation |   MAE ($) |
-|:------------------|---------:|---------------------:|----------:|
-| Random Forest     |   0.3479 |               0.0066 |   34791.6 |
-| Decision Tree     |   0.4233 |               0.0084 |   42332.1 |
-| Linear Regression |   0.5291 |               0.0053 |   52906.2 |
-
-## Decision Tree Depth Analysis
-
-|   Max Depth |   Training MAE |   Testing MAE |   Overfitting Gap |
-|------------:|---------------:|--------------:|------------------:|
-|           3 |         0.5887 |        0.5978 |            0.0091 |
-|           5 |         0.5063 |        0.5223 |            0.0159 |
-|          10 |         0.3192 |        0.4332 |            0.114  |
-|          20 |         0.023  |        0.4494 |            0.4264 |
-
-## Understanding Overfitting
-
-Overfitting occurs when a model learns training
-data too closely and performs poorly on unseen data.
-
-The unrestricted decision tree achieved a training
-MAE of 0.0000 and a testing MAE
-of 0.4547.
-
-The depth comparison plot shows how training
-and testing errors change with model complexity.
-
-The selected tree depth was 10,
-based on training cross-validation.
-
-## Feature Engineering
-
-A Bedroom-to-Room Ratio feature was evaluated.
-
-- Original CV MAE: 0.3479
-- Engineered CV MAE: 0.3498
-- Improvement: -0.53%
-- New feature selected: False
-
-## Feature Importance
-
-| Feature    |   Importance |
-|:-----------|-------------:|
-| MedInc     |       0.5607 |
-| AveOccup   |       0.1391 |
-| Latitude   |       0.0838 |
-| Longitude  |       0.0835 |
-| HouseAge   |       0.0504 |
-| AveRooms   |       0.0372 |
-| Population |       0.0229 |
-| AveBedrms  |       0.0224 |
-
-## Final Model Performance
+## Model Performance
 
 | Metric | Result |
 |---|---|
 | Best Model | Random Forest |
-| Linear Regression MAE | 0.5332 |
-| Final Model MAE | 0.3459 |
-| RMSE | 0.5232 |
-| R2 Score | 0.7911 |
-| MAE Improvement | 35.13% |
-| Average Prediction Error | $34,589.14 |
+| Test MAE | 0.3459 |
+| Test MAE in USD | $34,590 |
+| Reported Improvement | 35.13% |
+| Training Records | 16,512 |
+| Testing Records | 4,128 |
 
-MAE represents the average absolute difference
-between predicted and actual housing values.
+## Project Structure
 
-## Saved Model
+    PriceWise/
+    ├── app.py
+    ├── what_if.py
+    ├── price_model.joblib
+    ├── test_model.py
+    ├── test_results.csv
+    ├── PriceWise_House_Price_Prediction.ipynb
+    ├── PriceWise_Model_Testing.ipynb
+    ├── requirements.txt
+    ├── README.md
+    └── screenshots/
 
-The selected model is saved as price_model.joblib
-and can be loaded without retraining.
+## Installation and Usage
 
-Scikit-learn version: 1.6.1
+Install the required dependencies:
 
-## Repository Structure
+    pip install -r requirements.txt
 
-- PriceWise_House_Price_Prediction.ipynb
-- PriceWise_Model_Testing.ipynb
-- price_model.joblib
-- README.md
+Run the Streamlit application:
 
-## How to Run
+    python -m streamlit run app.py
 
-Open the main notebook in Google Colab and run
-all cells. Use the testing notebook to verify
-the saved model.
+Open the application:
+
+http://localhost:8501
+
+## Application Screenshots
+
+### House Price Prediction
+
+![Dashboard](screenshots/app_preview.png)
+
+### What-If Analysis
+
+![What-If Analysis](screenshots/what_if_income.png)
+
+### Interactive Housing Map
+
+![Housing Map](screenshots/housing_map.png)
+
+### Feature Importance
+
+![Feature Importance](screenshots/feature_importance.png)
+
+### Input Validation
+
+![Input Validation](screenshots/input_validation.png)
+
+## Project Milestones
+
+- Week 1: Data exploration and baseline regression
+- Week 2: Model comparison and optimization
+- Week 3: Streamlit application development
+- Week 4: What-if analysis, mapping and model interpretation
 
 ## Limitations
 
-- Based on historical California housing data.
-- Housing values are capped near $500,000.
-- Predictions are estimates, not current market prices.
-- Test errors were inspected during depth analysis,
-  so the test set is not completely untouched.
+- The model uses historical 1990 census data.
+- Predictions do not represent current market prices.
+- The dataset represents California census block groups.
+- Predictions may be unreliable for unusual input combinations.
+- Feature importance does not establish causation.
 
-## Future Scope
+## Future Improvements
 
-- Streamlit web application
-- Interactive house price prediction
-- What-if analysis
-- Geographical visualization
+- Integration with modern housing datasets
+- Cloud deployment
+- Advanced model explainability using SHAP
+- Hyperparameter optimization
+- Real-time housing market integration
 
-## Author
+## Developer
 
 Ankush Yadav
 
-Machine Learning Intern - SkillMe
+B.Tech - Computer Science and Engineering
+
+SkillMe Machine Learning Internship
+
+## Disclaimer
+
+This project is developed for educational purposes.
+It should not be used for actual property valuation
+or financial decisions.
